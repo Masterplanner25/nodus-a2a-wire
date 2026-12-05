@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Callable
 
 
@@ -17,3 +17,7 @@ class ServerConfig:
     icon_url: str | None = None
     host: str = "0.0.0.0"
     port: int = 8080
+    # Send a failing tool's exception text to the caller verbatim (#5). Off by
+    # default: that text can carry paths, hosts or credentials. A tool that
+    # wants its message seen raises `ToolError`, which is sent either way.
+    expose_tool_errors: bool = False

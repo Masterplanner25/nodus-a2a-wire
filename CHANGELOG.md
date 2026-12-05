@@ -9,6 +9,31 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+**Two behaviour changes, so the next release is a minor.** A raising tool's
+exception text no longer reaches the caller by default, and a tool call with
+non-object `args` is refused instead of run with `{}`.
+
+### Fixed
+
+- **#4: Non-object `args` were replaced by `{}` and the tool ran.** A call such
+  as `{"tool": "t", "args": [1, 2, 3]}` invoked the tool with no arguments and
+  answered with success. A present `args` must now be a JSON object; anything
+  else gets an error DataPart with `"type": "InvalidToolCallError"` and the
+  tool does not run. An absent `args` still means none.
+- **#5: A raising tool's `str(exc)` was sent to the caller verbatim**, so a
+  message carrying a path, host or credential left the server. By default the
+  caller now gets `"Tool '<name>' failed. Error id: <id>."` with
+  `"type": "ToolFailed"` and `"error_id"`, and the exception and traceback are
+  logged at ERROR on `nodus_a2a_wire.handler` under that id.
+
+### Added
+
+- `ToolError`: raise it from a tool when its message is meant for the caller;
+  it is sent as written.
+- `ServerConfig.expose_tool_errors` (default `False`): send every exception's
+  text verbatim, the 0.1.0 behaviour.
+- `InvalidToolCallError`, exported.
+
 ---
 
 ## [0.1.0] — 2026-08-26

@@ -434,8 +434,10 @@ class TestErrorPaths:
         part = body["message"]["parts"][0]
         assert "data" in part
         assert "error" in part["data"]
-        assert part["data"]["type"] == "RuntimeError"
-        assert "tool exploded" in part["data"]["error"]
+        # #5: the exception text stays on the server; the caller gets an id.
+        assert part["data"]["type"] == "ToolFailed"
+        assert "tool exploded" not in part["data"]["error"]
+        assert part["data"]["error_id"] in part["data"]["error"]
 
     def test_error_response_has_role_agent(self, server_url):
         _, body = _post(

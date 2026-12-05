@@ -50,3 +50,25 @@ class UnsupportedOperationError(A2AError):
 class ToolNotFoundError(A2AError):
     def __init__(self, message: str) -> None:
         super().__init__(message, "NOT_FOUND", 404)
+
+
+class InvalidToolCallError(A2AError):
+    """A tool-call DataPart is malformed, e.g. its ``args`` is not an object (#4).
+
+    Reported to the caller as an error DataPart, like an unknown tool, not as
+    an HTTP 400: the A2A message itself is well-formed.
+    """
+
+    def __init__(self, message: str) -> None:
+        super().__init__(message, "INVALID_ARGUMENT", 400)
+
+
+class ToolError(Exception):
+    """Raise from a tool when its message is meant for the caller (#5).
+
+    By default the server does not send a failing tool's exception text to the
+    caller, because it can carry paths, hosts or credentials: the caller gets a
+    generic message and an error id, and the exception is logged under that id.
+    A ``ToolError``'s message is sent as written, so raise one for errors the
+    caller should read ("no such customer", "quota exceeded").
+    """

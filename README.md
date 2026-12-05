@@ -184,17 +184,40 @@ The `url` Part variant is not used in automatic dispatch (reserved for v0.2+).
 
 ## Error handling
 
-Tool exceptions are returned as an error DataPart in an HTTP 200 response:
+Tool failures are returned as an error DataPart in an HTTP 200 response.
+
+**A tool's exception text is not sent to the caller by default**, because it
+can carry paths, hosts or credentials. The caller gets a generic message and an
+error id; the exception and its traceback are logged on the server
+(`nodus_a2a_wire.handler`, level ERROR) under that id:
 
 ```json
 {
   "message": {
     "role": "ROLE_AGENT",
-    "parts": [{"data": {"error": "tool exploded", "type": "RuntimeError"},
+    "parts": [{"data": {"error": "Tool 'myapp.boom' failed. Error id: 431fff18782a4327.",
+                        "type": "ToolFailed", "error_id": "431fff18782a4327"},
                "mediaType": "application/json"}]
   }
 }
 ```
+
+For an error the caller should read, raise `ToolError`; its message is sent as
+written, with `"type": "ToolError"`:
+
+```python
+from nodus_a2a_wire import ToolError
+
+def lookup(args):
+    raise ToolError(f"no such customer: {args['id']}")
+```
+
+`ServerConfig(expose_tool_errors=True)` sends every exception's text verbatim,
+as 0.1.0 did. Use it only where the callers are trusted.
+
+A tool call whose `args` is present but not a JSON object is refused with
+`"type": "InvalidToolCallError"`, and the tool does not run. Omit `args` for a
+tool that takes none.
 
 Protocol errors (malformed JSON, invalid A2A-Version, missing auth) return
 HTTP 4xx with a structured error body.
