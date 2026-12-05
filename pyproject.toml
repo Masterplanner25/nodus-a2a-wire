@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "nodus-a2a-wire"
-version = "0.1.0"
+version = "0.2.0"
 description = "A2A 1.0.0 (LF) wire-protocol adapter: agent cards, HTTP+JSON transport, handler dispatch"
 authors = [{name = "Shawn Knight"}]
 license = {file = "LICENSE"}

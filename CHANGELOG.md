@@ -9,7 +9,11 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-**Two behaviour changes, so the next release is a minor.** A raising tool's
+---
+
+## [0.2.0] — 2026-12-05
+
+**Two behaviour changes, which is why this is a minor.** A raising tool's
 exception text no longer reaches the caller by default, and a tool call with
 non-object `args` is refused instead of run with `{}`.
 
@@ -119,4 +123,5 @@ Card signing (D8a), extended/authenticated card (D8b), JSON-RPC binding,
 gRPC, OAuth2/OIDC/mTLS, tenant routing, 0.3 wire-dialect compatibility.
 See `docs/design/05-deferred-features.md` for the full inventory.
 
+[0.2.0]: https://github.com/Masterplanner25/nodus-a2a-wire/releases/tag/v0.2.0
 [0.1.0]: https://github.com/Masterplanner25/nodus-a2a-wire/releases/tag/v0.1.0
