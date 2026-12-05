@@ -27,7 +27,6 @@ from .errors import (
     AuthError,
     ParseError,
     UnsupportedOperationError,
-    ValidationError,
     VersionNotSupportedError,
 )
 from .handler import handle_send_message
@@ -108,6 +107,7 @@ def handle_request(
     invoke: Callable[[str, dict], object],
     tool_names: list[str],
     token_validator: Callable[[str], bool] | None,
+    expose_tool_errors: bool = False,
 ) -> tuple[int, dict, bytes]:
     """Map one HTTP request to (status_code, response_headers, response_body).
 
@@ -146,7 +146,9 @@ def handle_request(
             except (json.JSONDecodeError, ValueError) as exc:
                 raise ParseError(f"Invalid JSON body: {exc}") from exc
             request = decode_send_message_request(body_dict)
-            response_msg = handle_send_message(request, invoke, tool_names)
+            response_msg = handle_send_message(
+                request, invoke, tool_names, expose_tool_errors=expose_tool_errors,
+            )
             wire = encode_send_message_response(response_msg)
             resp_body = json.dumps(wire, ensure_ascii=False).encode("utf-8")
             return 200, {"Content-Type": CONTENT_TYPE}, resp_body
@@ -230,6 +232,7 @@ class A2AHttpServer:
                     invoke=srv._invoke,
                     tool_names=srv._tool_names,
                     token_validator=srv._config.token_validator,
+                    expose_tool_errors=srv._config.expose_tool_errors,
                 )
                 self.send_response(status)
                 for k, v in resp_headers.items():

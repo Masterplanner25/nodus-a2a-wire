@@ -4,6 +4,7 @@ Public API surface:
     Server:     A2AHttpServer, ServerConfig
     Messages:   Message, Role, TextPart, RawPart, UrlPart, DataPart
     Errors:     A2AError, VersionNotSupportedError, AuthError, UnsupportedOperationError
+    Tools:      ToolError — raise from a tool when its message is meant for the caller
     Card:       build_agent_card, cache_agent_card, project_skill
 
 All other symbols are internal implementation details and may change.
@@ -17,6 +18,8 @@ from .errors import (
     A2AError,
     AuthError,
     ParseError,
+    InvalidToolCallError,
+    ToolError,
     ToolNotFoundError,
     UnsupportedOperationError,
     ValidationError,
@@ -46,6 +49,8 @@ __all__ = [
     "ValidationError",
     "UnsupportedOperationError",
     "ToolNotFoundError",
+    "InvalidToolCallError",
+    "ToolError",
     # Card
     "build_agent_card",
     "cache_agent_card",

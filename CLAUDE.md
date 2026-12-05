@@ -67,10 +67,15 @@ in a way that looks like a port conflict, check that no other suite is running.
   design's contract (`docs/design/00-decisions.md`). Keep them green.
 - **No `token_validator` means dev mode: every request is accepted.** README and
   `docs/governance/TECH_DEBT.md` (TD-A2A-003) both say so. Do not weaken that warning.
-- **Two known defects in `handler.py` are tracked on the `nodus-a2a` repo, not here**
-  (filed there before the split): non-dict `args` silently becomes `{}`
-  (nodus-a2a issue 1), and `str(exc)` is sent to clients verbatim (nodus-a2a issue 2).
-  This repo has no issues of its own.
+- **A tool's exception text does not reach the caller by default** (#5). Only a
+  `ToolError`'s message is sent as written, or every message when
+  `ServerConfig.expose_tool_errors` is set; otherwise the caller gets a generic message
+  and an error id, and the exception is logged under that id. Do not add a path that
+  puts `str(exc)` of an arbitrary exception into a response.
+- **A present `args` must be a JSON object** (#4); anything else is
+  `InvalidToolCallError` and the tool does not run. It used to become `{}` silently.
+- Issues #4 and #5 began on the `nodus-a2a` repo (filed before the split) and were
+  transferred here on 2026-12-05.
 - `twine` 6.2.0 rejects hatchling's `Metadata-Version: 2.5` as invalid. Use 7.0.0 or
   later; the package is fine, the validator is stale.
 

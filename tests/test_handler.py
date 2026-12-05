@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from nodus_a2a_wire.codec import decode_message, encode_send_message_response
-from nodus_a2a_wire.errors import ToolNotFoundError, ValidationError
+from nodus_a2a_wire.codec import encode_send_message_response
+from nodus_a2a_wire.errors import InvalidToolCallError, ToolNotFoundError, ValidationError
 from nodus_a2a_wire.handler import extract_tool_call, handle_send_message, make_error_message
 from nodus_a2a_wire.message import (
     DataPart,
@@ -75,10 +75,21 @@ class TestExtractToolCall:
         _, args = extract_tool_call(parts, ["myapp.t"])
         assert args == {}
 
-    def test_envelope_non_dict_args_coerced_to_empty(self):
-        parts = (DataPart(data={"tool": "myapp.t", "args": "wrong_type"}),)
-        _, args = extract_tool_call(parts, ["myapp.t"])
-        assert args == {}
+    # closes: #4
+    @pytest.mark.parametrize(
+        "bad, kind",
+        [("wrong_type", "string"), ([1, 2, 3], "array"), (7, "number"),
+         (None, "null"), (True, "boolean")],
+    )
+    def test_envelope_non_dict_args_is_refused(self, bad, kind):
+        """It was replaced by {} and the tool ran without its arguments (#4)."""
+        parts = (DataPart(data={"tool": "myapp.t", "args": bad}),)
+        with pytest.raises(InvalidToolCallError, match=f"must be a JSON object, got {kind}"):
+            extract_tool_call(parts, ["myapp.t"])
+
+    def test_envelope_without_args_means_no_arguments(self):
+        parts = (DataPart(data={"tool": "myapp.t"}),)
+        assert extract_tool_call(parts, ["myapp.t"]) == ("myapp.t", {})
 
     def test_text_part_skipped_in_primary_scan(self):
         """TextParts are not tool envelopes; should trigger single-tool fallback."""
@@ -235,7 +246,7 @@ class TestHandleSendMessage:
             ["myapp.boom"],
         )
         response = handle_send_message(
-            req, _invoke_raise(RuntimeError("kaboom")), names
+            req, _invoke_raise(RuntimeError("kaboom")), names, expose_tool_errors=True
         )
         part = response.parts[0]
         assert isinstance(part, DataPart)

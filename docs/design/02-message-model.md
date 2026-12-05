@@ -405,3 +405,7 @@ Part dispatch, Message construction, or codec translation. BYTECODE_VERSION stay
 - **Error Part format:** when a tool call raises an exception, what Part does the
   response `Message` contain? Propose: `DataPart(data={"error": str(exc)},
   media_type="application/json")` — structured, not a `TextPart`. Confirm in Phase C.
+  *Superseded (#5):* `str(exc)` is sent only for `ToolError` or with
+  `ServerConfig.expose_tool_errors`; otherwise the DataPart is
+  `{"error": "Tool '<name>' failed. Error id: <id>.", "type": "ToolFailed",
+  "error_id": "<id>"}` and the exception is logged under the id.
