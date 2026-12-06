@@ -35,9 +35,10 @@ silently replaced that package's API. See
 `A2AHttpServer` in Python and wires it to their own `NodusRuntime.tool_registry`,
 so the runtime arrives by injection rather than by import.
 
-```bash
-pip install nodus-a2a-wire[flask]   # optional alternative transport backend
-```
+The server is the stdlib `http.server.ThreadingHTTPServer`; there is no other
+transport backend. The `flask` extra declared in `pyproject.toml` installs Flask,
+but nothing in the package imports it (`tests/test_transport_backend.py` asserts
+that installing Flask changes nothing).
 
 ---
 
@@ -57,10 +58,11 @@ Do not expose a nodus-a2a-wire server to the internet without configuring `token
 
 ---
 
-## v0.1 scope
+## Scope: message-only
 
+The current release is 0.2.0 ([PyPI](https://pypi.org/project/nodus-a2a-wire/)).
 This is a message-only implementation (D5 decision). The server **never creates A2A Tasks**.
-All task-management operations return HTTP 501. Deferred to v0.2+:
+All task-management operations return HTTP 501. Deferred, and not in 0.2.0:
 - Task lifecycle and state machine
 - SSE streaming (`SendStreamingMessage`)
 - Push notification webhooks
@@ -68,8 +70,6 @@ All task-management operations return HTTP 501. Deferred to v0.2+:
 - OAuth 2.0 / OIDC / mTLS auth
 
 See `docs/design/05-deferred-features.md` for the full inventory.
-
----
 
 ---
 
@@ -178,7 +178,7 @@ Tool return values are mapped to A2A Part variants automatically:
 | `bytes` | RawPart (base64) | `application/octet-stream` |
 | dict / list / int / float / bool / None | DataPart | `application/json` |
 
-The `url` Part variant is not used in automatic dispatch (reserved for v0.2+).
+The `url` Part variant is not used in automatic dispatch (deferred).
 
 ---
 
@@ -226,7 +226,7 @@ HTTP 4xx with a structured error body.
 
 ## Design notes
 
-### v0.1 is message-only (D5)
+### Message-only (D5)
 
 The server never creates or persists A2A Tasks.  All task-management operations
 (`GetTask`, `ListTasks`, `CancelTask`, streaming, push notifications) return
@@ -236,11 +236,11 @@ HTTP 501 `UnsupportedOperationError`.  The Agent Card declares:
 "capabilities": {"streaming": false, "pushNotifications": false, "extendedAgentCard": false}
 ```
 
-### v0.2 Task lifecycle: D6 inversion warning
+### Future Task lifecycle: D6 inversion warning
 
 A2A `INPUT_REQUIRED` / `AUTH_REQUIRED` are **park-and-resume** states — the
-opposite of nodus-mcp's no-thread-parks rule.  When implementing Task lifecycle
-in v0.2, do **not** import the nodus-mcp no-park assertion.  See
+opposite of nodus-mcp's no-thread-parks rule.  When implementing Task lifecycle,
+do **not** import the nodus-mcp no-park assertion.  See
 `docs/design/05-deferred-features.md §2` for the full inversion note.
 
 ---
@@ -255,6 +255,9 @@ python -m nodus_a2a_wire serve --name "My Agent" --description "..." --port 8080
 The `serve` command starts a server with no tools — useful for smoke-testing
 network connectivity and verifying the Agent Card format.
 
+`--version` prints `nodus-a2a 0.2.0`: the CLI still uses the package's old name
+there and in its `--help` banner.
+
 ---
 
 ## Wire format
@@ -265,11 +268,11 @@ network connectivity and verifying the Agent Card format.
 - **Discovery:** `/.well-known/agent-card.json`
 - **Version negotiation:** `A2A-Version` request header; mismatch → HTTP 400
 - **Codec:** proto `snake_case` ↔ wire `camelCase` (ProtoJSON)
-- **Signing:** unsigned (v0.1); JWS signing planned for v0.2
+- **Signing:** unsigned; JWS signing deferred
 
 ---
 
-## Deferred features (v0.2+)
+## Deferred features (not in 0.2.0)
 
 Task lifecycle and state machine, streaming (`SendStreamingMessage`),
 push notification webhooks, Agent Card signing (JWS/RFC 7515), extended

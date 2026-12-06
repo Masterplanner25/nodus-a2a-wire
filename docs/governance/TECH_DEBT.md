@@ -1,8 +1,6 @@
-<!-- Authored by Codex during non coding session. Needs review before repo commit and push. -->
-
 # nodus-a2a-wire Tech Debt
 
-**Version:** 0.1.0
+**Version:** 0.2.0 (reviewed 2026-12-05 against the code)
 **Status:** Working document
 **Maintainer:** Shawn Knight (Masterplanner25)
 
@@ -46,7 +44,7 @@ require explicit `token_validator=None` with a `dev_mode=True` flag for safety.
 
 ## TD-A2A-004: Single-part responses only
 
-**Status:** v0.2 target.
+**Status:** Open; a v0.2 target, not addressed in 0.2.0.
 **Description:** v0.1 always emits exactly one Part per response Message. The A2A spec permits
 multi-part responses (e.g., text summary + JSON data). Multi-part is deferred to v0.2.
 **Doc:** `docs/design/05-deferred-features.md §3.10`
@@ -55,7 +53,7 @@ multi-part responses (e.g., text summary + JSON data). Multi-part is deferred to
 
 ## TD-A2A-005: accepted_output_modes ignored
 
-**Status:** v0.2 target.
+**Status:** Open; a v0.2 target, not addressed in 0.2.0.
 **Description:** `SendMessageConfiguration.accepted_output_modes` is parsed but not honored.
 v0.1 always returns the natural Part type for the tool return value. v0.2 should transcode
 if the client only accepts a MIME type different from the natural type.
@@ -63,18 +61,9 @@ if the client only accepts a MIME type different from the natural type.
 
 ---
 
-## TD-A2A-006: pyproject.toml metadata incomplete
-
-**Status:** Open. Fix before publication.
-**Description:** `pyproject.toml` is missing `authors`, `license`, `readme`, `classifiers`,
-and `license-files`. These are required for a proper PyPI presentation.
-**Fix:** Add standard PyPI metadata before publishing.
-
----
-
 ## TD-A2A-007: No OAuth / mTLS support
 
-**Status:** v0.2 target (D9).
+**Status:** Open; a v0.2 target, not addressed in 0.2.0 (D9).
 **Description:** Only bearer token in v0.1. The A2A spec supports OAuth2, OIDC, mTLS.
 Production deployments that require OAuth cannot use nodus-a2a-wire v0.1.
 **Doc:** `docs/design/05-deferred-features.md §3.8`
@@ -83,7 +72,7 @@ Production deployments that require OAuth cannot use nodus-a2a-wire v0.1.
 
 ## TD-A2A-008: Agent Card signing not implemented
 
-**Status:** v0.2 target (D8a).
+**Status:** Open; a v0.2 target, not addressed in 0.2.0 (D8a).
 **Description:** `AgentCardSignature` (JWS / RFC 7515) is not implemented. v0.1 serves an
 unsigned Agent Card (`signatures: []`).
 **Doc:** `docs/design/05-deferred-features.md §3.4`
@@ -107,3 +96,4 @@ for core embedding; nodus-a2a-wire needs an equivalent for its server operation.
 | D6 inversion documented | v0.1.0 | `05-deferred-features.md §2` + standing assertion |
 | `inversion-note` standing assertion | v0.1.0 | `test_inversion_note_documented` always runs |
 | All deferred features documented | v0.1.0 | `05-deferred-features.md §3` inventory |
+| TD-A2A-006: pyproject.toml metadata incomplete | v0.1.0 | `authors`, `license`, `readme` and `classifiers` are set (the published 0.1.0 already had them) |

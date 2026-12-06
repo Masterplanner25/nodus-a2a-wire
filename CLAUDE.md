@@ -112,5 +112,5 @@ agent* advertised in its Agent Card, not this package's version.
 - `CHANGELOG.md` entries go in `[Unreleased]` in the same PR as the change.
 - `Session Handoff Summary.md` at the root is gitignored: local notes on where work
   stopped, never committed.
-- `docs/governance/TECH_DEBT.md` opens with a "needs review" comment from another
-  tool; treat it as a working document, not settled policy.
+- `docs/governance/TECH_DEBT.md` is a working document, not settled policy (it was
+  reviewed against the code at 0.2.0).
