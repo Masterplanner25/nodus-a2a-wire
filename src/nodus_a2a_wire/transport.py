@@ -154,10 +154,10 @@ def handle_request(
             return 200, {"Content-Type": CONTENT_TYPE}, resp_body
         except A2AError as exc:
             resp_body = json.dumps(exc.to_wire(), ensure_ascii=False).encode("utf-8")
-            resp_headers: dict = {"Content-Type": CONTENT_TYPE}
+            err_headers = {"Content-Type": CONTENT_TYPE}
             if exc.http_status == 401:
-                resp_headers["WWW-Authenticate"] = "Bearer"
-            return exc.http_status, resp_headers, resp_body
+                err_headers["WWW-Authenticate"] = "Bearer"
+            return exc.http_status, err_headers, resp_body
 
     # Phase D: catch-all — deferred operations return 501
     err = UnsupportedOperationError(
@@ -212,7 +212,8 @@ class A2AHttpServer:
     @property
     def host(self) -> str:
         if self._httpd is not None:
-            return self._httpd.server_address[0]
+            # An AF_INET/AF_INET6 address: the host is always a str.
+            return str(self._httpd.server_address[0])
         return self._config.host
 
     def serve(self) -> None:

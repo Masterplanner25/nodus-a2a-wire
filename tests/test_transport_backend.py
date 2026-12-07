@@ -30,9 +30,8 @@ import urllib.request
 
 import pytest
 
-from nodus_a2a_wire.card import cache_agent_card
 from nodus_a2a_wire.config import ServerConfig
-from nodus_a2a_wire.transport import A2AHttpServer, handle_request
+from nodus_a2a_wire.transport import A2AHttpServer
 
 
 # ---------------------------------------------------------------------------
@@ -94,7 +93,6 @@ def test_no_flask_in_transport_module():
 
 def test_server_class_is_stdlib_threading_http_server():
     """A2AHttpServer must be backed by http.server.ThreadingHTTPServer, not Flask."""
-    import http.server
     import nodus_a2a_wire.transport as mod
 
     # Verify the source refers to ThreadingHTTPServer

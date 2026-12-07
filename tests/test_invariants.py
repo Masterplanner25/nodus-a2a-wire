@@ -244,7 +244,7 @@ def test_version_negotiation():
 
 def test_codec_name_mapping_message():
     """Standing assertion: proto snake_case field names must not appear on the wire."""
-    from nodus_a2a_wire.codec import encode_message, encode_part
+    from nodus_a2a_wire.codec import encode_message
     from nodus_a2a_wire.message import DataPart, Message, Role, TextPart
 
     msg = Message(
@@ -299,7 +299,6 @@ def test_codec_name_mapping_part():
 
 def test_codec_roundtrip():
     """Decode then re-encode must produce an equivalent message."""
-    import json
 
     from nodus_a2a_wire.codec import decode_message, encode_message
     from nodus_a2a_wire.message import Role
@@ -446,7 +445,7 @@ def test_no_legacy_wellknown_and_correct_path_serves():
 def test_codec_name_mapping_agent_card():
     """AgentCard wire JSON must use camelCase throughout (no snake_case keys)."""
     import json
-    from nodus_a2a_wire.card import build_agent_card, project_skill
+    from nodus_a2a_wire.card import build_agent_card
     from nodus_a2a_wire.config import ServerConfig
 
     config = ServerConfig(

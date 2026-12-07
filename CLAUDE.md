@@ -46,8 +46,13 @@ stdlib backend and on Flask; the Flask variant skips when Flask is absent (the
 `tests/test_integration.py` starts real servers on loopback ports. If a test fails
 in a way that looks like a port conflict, check that no other suite is running.
 
-**There is no CI in this repo**; a local run is the only check before merge.
-`ruff check .` is not clean today.
+**CI** (`.github/workflows/ci.yml`, one job named `test`) runs on every push and PR:
+ruff 0.17.6 (rule set stated in `pyproject.toml`), mypy, pytest on 3.11, 3.12 and 3.13
+with nodus-lang (PyPI, via `dev`) and Flask installed so nothing skips, a build plus
+`twine check` (twine 7+), and a smoke test of the installed wheel: no `nodus_a2a` module,
+no `nodus` needed, `__version__` equal to the metadata, and a server on port 0 serving
+its Agent Card. `test` is the required status check on `main`; rename the job and the
+protection rule must change with it.
 
 ## Rules
 
@@ -82,7 +87,7 @@ in a way that looks like a port conflict, check that no other suite is running.
 ## Version: two places
 
 `pyproject.toml` (`version =`) and `src/nodus_a2a_wire/__init__.py` (`__version__`).
-No test compares the two, so a missed one is not caught. `__main__.py`'s banner and
+CI's wheel smoke test compares them, so a missed one fails `test`. `__main__.py`'s banner and
 `--version` print `__version__` but still name the package `nodus-a2a`, the old name.
 
 The other `"0.1.0"` literals (`ServerConfig.agent_version` in `config.py`, the
@@ -103,8 +108,9 @@ agent* advertised in its Agent Card, not this package's version.
 
 ## Repo mechanics
 
-- **Default branch is `main`.** It is not branch-protected, but changes still go
-  through a PR; the user merges. Local `publishable-name` is a merged leftover.
+- **Default branch is `main`**, protected: a PR, the `test` check passing on an
+  up-to-date branch, admins included; no force-push or deletion. Branches delete on
+  merge. Branch, PR, the user merges.
 - Commit with the `Co-Authored-By: Claude <model you are running> <noreply@anthropic.com>`
   trailer.
 - A commit or PR body with `fix`/`close`/`resolve` before `#N` closes issue N on merge,

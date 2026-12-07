@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 
-import pytest
 
 from nodus_a2a_wire.card import build_agent_card, cache_agent_card, project_skill
 from nodus_a2a_wire.config import ServerConfig
