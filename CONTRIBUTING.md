@@ -5,10 +5,10 @@
 ```bash
 git clone https://github.com/Masterplanner25/nodus-a2a-wire.git
 cd nodus-a2a-wire
-pip install -e ".[dev]" flask
+pip install -e ".[dev]"
 ```
 
-`dev` brings pytest and nodus-lang. The package itself has no runtime dependencies and
+`dev` brings pytest, nodus-lang and Flask. The package itself has no runtime dependencies and
 never imports nodus-lang: a host passes its own tool registry in. nodus-lang is there
 for one test, `tests/test_invariants.py::test_no_new_opcodes`, which checks this package
 adds no opcodes to the Nodus VM; it skips without nodus-lang. Flask is there for the

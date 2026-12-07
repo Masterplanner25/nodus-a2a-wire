@@ -36,9 +36,9 @@ silently replaced that package's API. See
 so the runtime arrives by injection rather than by import.
 
 The server is the stdlib `http.server.ThreadingHTTPServer`; there is no other
-transport backend. The `flask` extra declared in `pyproject.toml` installs Flask,
-but nothing in the package imports it (`tests/test_transport_backend.py` asserts
-that installing Flask changes nothing).
+transport backend, and nothing in the package imports Flask
+(`tests/test_transport_backend.py` asserts that installing Flask changes nothing).
+0.2.0 and earlier declared a `[flask]` extra that installed Flask anyway; it is gone.
 
 ---
 
