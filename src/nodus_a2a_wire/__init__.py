@@ -1,4 +1,4 @@
-"""nodus-a2a: A2A 1.0.0 (LF) protocol adapter for the Nodus scripting language.
+"""nodus-a2a-wire: A2A 1.0.0 (LF) protocol adapter for the Nodus scripting language.
 
 Public API surface:
     Server:     A2AHttpServer, ServerConfig

@@ -16,6 +16,7 @@ import logging
 import threading
 from typing import Callable
 
+from ._names import DEFERRED_FEATURES_URL, DIST_NAME
 from .card import cache_agent_card
 from .codec import (
     decode_send_message_request,
@@ -160,9 +161,12 @@ def handle_request(
             return exc.http_status, err_headers, resp_body
 
     # Phase D: catch-all — deferred operations return 501
+    # Names the package but not its version: this goes to any A2A client, and
+    # the exact server version is nothing a client needs (#9). docs/ is not in
+    # the wheel, so the deferral inventory is linked, not pathed.
     err = UnsupportedOperationError(
-        f"Operation '{method} {path}' is not supported in nodus-a2a v0.1. "
-        "See docs/design/05-deferred-features.md for the full deferral inventory."
+        f"Operation '{method} {path}' is not supported by {DIST_NAME}, which is "
+        f"message-only. Deferred operations: {DEFERRED_FEATURES_URL}"
     )
     resp_body = json.dumps(err.to_wire(), ensure_ascii=False).encode("utf-8")
     return 501, {"Content-Type": CONTENT_TYPE}, resp_body
@@ -258,7 +262,7 @@ class A2AHttpServer:
 
     def serve_in_thread(self) -> threading.Thread:
         """Start the server in a daemon thread. Returns the started thread."""
-        t = threading.Thread(target=self.serve, daemon=True, name="nodus-a2a-http")
+        t = threading.Thread(target=self.serve, daemon=True, name=f"{DIST_NAME}-http")
         t.start()
         return t
 

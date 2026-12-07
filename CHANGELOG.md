@@ -23,6 +23,16 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **#9: `--version`, the `--help` banner and the 501 message name `nodus-a2a-wire`.**
+  They said `nodus-a2a`, the old name and a different package (the coordinator); the
+  banner called this package's version a Nodus version; and every 501 told A2A
+  clients the operation was unsupported "in nodus-a2a v0.1". The name is now defined
+  once, in `_names.py`, and used in those three and in two more places the issue did
+  not list (the `serve` startup banner and the server thread's name), found by a test
+  that scans the source for the old name. The 501 message now carries no version, and links the
+  deferred-features inventory by URL, since `docs/` is not in the wheel. A client
+  that matched the old 501 text sees new text; the error code and status are
+  unchanged.
 - **Two type errors in `transport.py`**, found when CI added mypy: a re-declared
   `resp_headers`, and `A2AHttpServer.host` typed as possibly bytes. No behaviour
   change.
