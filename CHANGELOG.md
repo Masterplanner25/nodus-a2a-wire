@@ -9,6 +9,18 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+---
+
+## [0.3.0] — 2026-12-06
+
+**A minor, because two changes reach existing users.** Every 501 response carries new
+text, naming `nodus-a2a-wire` instead of "nodus-a2a v0.1" (#9); its error code and
+status are unchanged. The `[flask]` extra is gone, so `pip install
+nodus-a2a-wire[flask]` warns instead of installing Flask, which nothing used (#10).
+Also: `--version` and the CLI banners name the package correctly (#9), `py.typed`,
+SPDX packaging metadata, `SECURITY.md` and `CONTRIBUTING.md`, two type fixes with no
+behaviour change, and CI.
+
 ### Added
 
 - **`py.typed`.** The package's annotations are now read by type checkers in projects
@@ -159,5 +171,6 @@ Card signing (D8a), extended/authenticated card (D8b), JSON-RPC binding,
 gRPC, OAuth2/OIDC/mTLS, tenant routing, 0.3 wire-dialect compatibility.
 See `docs/design/05-deferred-features.md` for the full inventory.
 
+[0.3.0]: https://github.com/Masterplanner25/nodus-a2a-wire/releases/tag/v0.3.0
 [0.2.0]: https://github.com/Masterplanner25/nodus-a2a-wire/releases/tag/v0.2.0
 [0.1.0]: https://github.com/Masterplanner25/nodus-a2a-wire/releases/tag/v0.1.0

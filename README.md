@@ -60,9 +60,9 @@ Do not expose a nodus-a2a-wire server to the internet without configuring `token
 
 ## Scope: message-only
 
-The current release is 0.2.0 ([PyPI](https://pypi.org/project/nodus-a2a-wire/)).
+The current release is 0.3.0 ([PyPI](https://pypi.org/project/nodus-a2a-wire/)).
 This is a message-only implementation (D5 decision). The server **never creates A2A Tasks**.
-All task-management operations return HTTP 501. Deferred, and not in 0.2.0:
+All task-management operations return HTTP 501. Deferred, and not in 0.3.0:
 - Task lifecycle and state machine
 - SSE streaming (`SendStreamingMessage`)
 - Push notification webhooks
@@ -271,7 +271,7 @@ network connectivity and verifying the Agent Card format.
 
 ---
 
-## Deferred features (not in 0.2.0)
+## Deferred features (not in 0.3.0)
 
 Task lifecycle and state machine, streaming (`SendStreamingMessage`),
 push notification webhooks, Agent Card signing (JWS/RFC 7515), extended
