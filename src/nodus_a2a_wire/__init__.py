@@ -10,7 +10,7 @@ Public API surface:
 All other symbols are internal implementation details and may change.
 """
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 from .card import build_agent_card, cache_agent_card, project_skill
 from .config import ServerConfig
