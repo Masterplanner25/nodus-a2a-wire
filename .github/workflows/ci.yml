@@ -27,11 +27,11 @@ jobs:
             3.12
             3.11
 
-      # dev brings nodus-lang from PyPI for the no-new-opcodes canary. Flask is
-      # installed so tests/test_transport_backend.py's flask variant runs: it
-      # proves installing Flask changes nothing on the wire.
+      # dev brings nodus-lang from PyPI for the no-new-opcodes canary, and Flask
+      # for tests/test_transport_backend.py's flask variant, which proves
+      # installing Flask changes nothing on the wire.
       - name: Install
-        run: python -m pip install -e ".[dev]" flask ruff==0.17.6 mypy==2.1.0
+        run: python -m pip install -e ".[dev]" ruff==0.17.6 mypy==2.1.0
 
       - name: Ruff
         run: python -m ruff check .
@@ -46,7 +46,7 @@ jobs:
       - name: Pytest (3.12, 3.13)
         run: |
           for v in 3.12 3.13; do
-            python$v -m pip install --quiet -e ".[dev]" flask
+            python$v -m pip install --quiet -e ".[dev]"
             python$v -m pytest -q -rs
           done
 

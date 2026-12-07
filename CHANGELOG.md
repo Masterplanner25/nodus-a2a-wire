@@ -21,6 +21,14 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   file listed, replacing the `License ::` classifier; keywords, `Typing :: Typed` and
   an Issues link are added.
 
+### Removed
+
+- **#10: the `[flask]` extra.** It installed Flask for an "alternative transport
+  backend" that never existed: the server is the stdlib `ThreadingHTTPServer` and
+  nothing imports Flask. `pip install nodus-a2a-wire[flask]` now warns that the extra
+  does not exist and installs the package without Flask, which it never used. Flask
+  moves to the `dev` extra, for the test that checks installing it changes nothing.
+
 ### Fixed
 
 - **#9: `--version`, the `--help` banner and the 501 message name `nodus-a2a-wire`.**

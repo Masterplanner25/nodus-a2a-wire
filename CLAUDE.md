@@ -39,16 +39,19 @@ PYTHONPATH="C:/dev/Coding Language/src" "C:/dev/Coding Language/.venv/Scripts/py
 `pyproject.toml` sets `pythonpath = ["src"]`, so the package needs no install; it is
 **not** installed in the language repo's `.venv`. The `PYTHONPATH` prefix points the
 opcode test at the nodus-lang working tree, which is what Gate 10a does. Without
-nodus-lang that test skips. `tests/test_transport_backend.py` runs each case on the
-stdlib backend and on Flask; the Flask variant skips when Flask is absent (the
-`.venv` has it).
+nodus-lang that test skips. **There is one transport backend, the stdlib
+`ThreadingHTTPServer`.** `tests/test_transport_backend.py`'s flask variant checks
+that installing Flask changes nothing on the wire; it skips without Flask (the
+`.venv` has it). Flask is in the `dev` extra for that test only. A `[flask]` extra
+installed it for a backend that never existed until #10 removed it; do not
+reintroduce one.
 
 `tests/test_integration.py` starts real servers on loopback ports. If a test fails
 in a way that looks like a port conflict, check that no other suite is running.
 
 **CI** (`.github/workflows/ci.yml`, one job named `test`) runs on every push and PR:
 ruff 0.17.6 (rule set stated in `pyproject.toml`), mypy, pytest on 3.11, 3.12 and 3.13
-with nodus-lang (PyPI, via `dev`) and Flask installed so nothing skips, a build plus
+with nodus-lang and Flask (both via `dev`) installed so nothing skips, a build plus
 `twine check` (twine 7+), and a smoke test of the installed wheel: no `nodus_a2a` module,
 no `nodus` needed, `__version__` equal to the metadata, and a server on port 0 serving
 its Agent Card. `test` is the required status check on `main`; rename the job and the

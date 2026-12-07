@@ -37,10 +37,11 @@ dependencies = []
 
 [project.optional-dependencies]
 # nodus-lang is needed only by `tests/test_invariants.py::test_no_new_opcodes`,
-# which skips without it. Uncapped, per the policy above.
-dev = ["pytest>=8.0", "nodus-lang>=4.0.0"]
-# Optional alternative transport backend; the stdlib backend needs nothing.
-flask = ["flask>=3.0"]
+# which skips without it. Uncapped, per the policy above. Flask is here only for
+# tests/test_transport_backend.py's flask variant, which checks that installing
+# Flask changes nothing on the wire. There is no Flask backend, so there is no
+# [flask] extra (#10: it installed Flask for a backend that never existed).
+dev = ["pytest>=8.0", "nodus-lang>=4.0.0", "flask>=3.0"]
 
 [project.urls]
 Homepage = "https://github.com/Masterplanner25/nodus-a2a-wire"
