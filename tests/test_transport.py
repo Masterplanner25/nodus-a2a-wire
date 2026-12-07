@@ -382,7 +382,7 @@ def running_server():
         tool_names=["myapp.t"],
         tools=[],
     )
-    thread = server.serve_in_thread()
+    server.serve_in_thread()
     # Wait for the server to bind
     for _ in range(50):
         if server.port != 0:
