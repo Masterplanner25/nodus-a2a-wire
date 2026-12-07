@@ -89,8 +89,13 @@ protection rule must change with it.
 ## Version: two places
 
 `pyproject.toml` (`version =`) and `src/nodus_a2a_wire/__init__.py` (`__version__`).
-CI's wheel smoke test compares them, so a missed one fails `test`. `__main__.py`'s banner and
-`--version` print `__version__` but still name the package `nodus-a2a`, the old name.
+CI's wheel smoke test compares them, so a missed one fails `test`.
+
+**Every string that names this package comes from `_names.DIST_NAME`** (#9):
+`--version`, the `--help` and `serve` banners, the server thread's name, and the 501
+message. Through 0.2.0 they said `nodus-a2a`, the coordinator's name.
+`tests/test_package_name.py` fails if a source file says `nodus-a2a` without `-wire`.
+The 501 message carries no version on purpose: it goes to any client.
 
 The other `"0.1.0"` literals (`ServerConfig.agent_version` in `config.py`, the
 `--agent-version` default in `__main__.py`) are the default version of the *served

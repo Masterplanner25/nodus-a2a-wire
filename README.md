@@ -255,8 +255,7 @@ python -m nodus_a2a_wire serve --name "My Agent" --description "..." --port 8080
 The `serve` command starts a server with no tools — useful for smoke-testing
 network connectivity and verifying the Agent Card format.
 
-`--version` prints `nodus-a2a 0.2.0`: the CLI still uses the package's old name
-there and in its `--help` banner.
+`--version` prints `nodus-a2a-wire` and the version.
 
 ---
 

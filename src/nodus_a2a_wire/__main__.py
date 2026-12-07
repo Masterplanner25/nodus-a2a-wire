@@ -16,6 +16,7 @@ import argparse
 import sys
 
 from . import __version__
+from ._names import DIST_NAME as _DIST_NAME
 from .config import ServerConfig
 from .transport import A2AHttpServer
 
@@ -24,15 +25,15 @@ def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m nodus_a2a_wire",
         description=(
-            f"nodus-a2a {__version__} — A2A 1.0.0 adapter for Nodus {__version__}\n"
-            "Serve nodus-lang std:tools over the A2A protocol."
+            f"{_DIST_NAME} {__version__} — A2A 1.0.0 (LF) wire-protocol adapter\n"
+            "Serve a Nodus host's tools as A2A agent skills."
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument(
         "--version",
         action="version",
-        version=f"nodus-a2a {__version__}",
+        version=f"{_DIST_NAME} {__version__}",
     )
 
     sub = parser.add_subparsers(dest="command", metavar="<command>")
@@ -92,7 +93,7 @@ def main() -> None:
             tools=[],
         )
         print(
-            f"nodus-a2a {__version__} — starting (no tools registered)\n"
+            f"{_DIST_NAME} {__version__} — starting (no tools registered)\n"
             f"  Agent Card: http://{args.host}:{args.port}/.well-known/agent-card.json\n"
             f"  SendMessage: POST http://{args.host}:{args.port}/message:send\n"
             "Press Ctrl-C to stop."
