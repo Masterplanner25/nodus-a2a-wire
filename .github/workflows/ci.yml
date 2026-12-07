@@ -57,6 +57,8 @@ jobs:
           python -m pip install --quiet build "twine>=7"
           python -m build
           python -m twine check dist/*
+          python -m zipfile -l dist/*.whl | grep -q 'nodus_a2a_wire/py.typed' || { echo 'py.typed missing from the wheel'; exit 1; }
+          unzip -p dist/*.whl '*.dist-info/METADATA' | grep -qx 'License-Expression: MIT' || { echo 'License-Expression missing'; exit 1; }
 
       # Installed with no dependencies, from /tmp so the checkout cannot shadow
       # it. No `nodus_a2a` module may ship (NAME-COL-001: the coordinator's

@@ -81,6 +81,8 @@ protection rule must change with it.
   `InvalidToolCallError` and the tool does not run. It used to become `{}` silently.
 - Issues #4 and #5 began on the `nodus-a2a` repo (filed before the split) and were
   transferred here on 2026-12-05.
+- **The package ships `py.typed`**: keep mypy clean, since consumers' type checkers read
+  these annotations.
 - `twine` 6.2.0 rejects hatchling's `Metadata-Version: 2.5` as invalid. Use 7.0.0 or
   later; the package is fine, the validator is stale.
 

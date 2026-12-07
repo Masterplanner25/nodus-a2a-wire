@@ -9,6 +9,24 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **`py.typed`.** The package's annotations are now read by type checkers in projects
+  that use it. mypy is clean on the package and runs in CI.
+- **`SECURITY.md` and `CONTRIBUTING.md`.** The repo had neither.
+
+### Changed
+
+- **Packaging metadata.** The license is an SPDX expression (`MIT`) with the license
+  file listed, replacing the `License ::` classifier; keywords, `Typing :: Typed` and
+  an Issues link are added.
+
+### Fixed
+
+- **Two type errors in `transport.py`**, found when CI added mypy: a re-declared
+  `resp_headers`, and `A2AHttpServer.host` typed as possibly bytes. No behaviour
+  change.
+
 ---
 
 ## [0.2.0] — 2026-12-05
